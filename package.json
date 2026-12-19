@@ -2,11 +2,13 @@
   "name": "meally",
   "version": "1.0.0",
   "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w @meally/api\" \"npm run dev -w @meally/web\"",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces --if-present",
-    "check": "npm run lint && npm run typecheck && npm test",
+    "check:bundle": "npm run build -w @meally/web && ! grep -rq DEV_UI_MARKER apps/web/dist",
+    "check": "npm run lint && npm run typecheck && npm test && npm run check:bundle",
     "prepare": "test ! -d .git || simple-git-hooks"
   },
   "simple-git-hooks": {
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "concurrently": "^10.1.0",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^7.1.2",
     "vitest": "^4.1.9"
