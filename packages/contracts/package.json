@@ -1,7 +1,10 @@
 {
   "name": "@meally/contracts",
   "version": "1.0.0",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "type": "module",
-  "private": true
+  "private": true,
+  "exports": "./src/index.ts"
 }
