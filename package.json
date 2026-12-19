@@ -1,7 +1,9 @@
 {
   "name": "meally",
   "version": "1.0.0",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Vyachowski/meally.git"
@@ -14,5 +16,8 @@
   ],
   "engines": {
     "node": ">=26"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
   }
 }
