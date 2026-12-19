@@ -8,4 +8,5 @@ export {
   type HealthOkResponse,
   HealthOkResponseSchema,
   type HealthResponse,
+  HealthResponseSchema,
 } from "./health.ts";
