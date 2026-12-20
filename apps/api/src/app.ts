@@ -11,7 +11,7 @@ import { healthRoutes } from "./routes/v1/health.ts";
 
 export interface BuildAppOptions {
   checkDb: () => Promise<void>;
-  corsOrigin?: string;
+  corsOrigin: string;
   logger?: boolean;
 }
 
@@ -22,7 +22,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   app.setSerializerCompiler(serializerCompiler);
 
   await app.register(cors, {
-    origin: opts.corsOrigin ?? "http://localhost:5173",
+    origin: opts.corsOrigin,
     credentials: true,
   });
 

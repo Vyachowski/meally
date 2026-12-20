@@ -4,11 +4,15 @@ import { createDatabase, pingDatabase } from "../../db/client.ts";
 
 const TEST_DB_URL =
   process.env.DATABASE_URL ?? "postgres://meally:meally_dev_password@127.0.0.1:5434/meally";
+const TEST_CORS_ORIGIN = "http://localhost:5173";
 
 describe("GET /v1/health", () => {
   it("returns 200 ok when PostgreSQL responds to SELECT 1", async () => {
     const { db, pool } = createDatabase(TEST_DB_URL);
-    const app = await buildApp({ checkDb: () => pingDatabase(db) });
+    const app = await buildApp({
+      checkDb: () => pingDatabase(db),
+      corsOrigin: TEST_CORS_ORIGIN,
+    });
 
     try {
       const res = await app.inject({
@@ -32,6 +36,7 @@ describe("GET /v1/health", () => {
       checkDb: async () => {
         throw new Error("connection refused");
       },
+      corsOrigin: TEST_CORS_ORIGIN,
     });
 
     try {
@@ -51,7 +56,10 @@ describe("GET /v1/health", () => {
   });
 
   it("generates OpenAPI schema at GET /openapi.json", async () => {
-    const app = await buildApp({ checkDb: async () => {} });
+    const app = await buildApp({
+      checkDb: async () => {},
+      corsOrigin: TEST_CORS_ORIGIN,
+    });
 
     try {
       const res = await app.inject({
