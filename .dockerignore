@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.zed
+node_modules
+**/node_modules
+**/dist
+**/build
+coverage
+.env
+.env.*
+**/.env
+**/.env.*
+*.log
+.DS_Store

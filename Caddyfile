@@ -1,0 +1,11 @@
+{$WEB_DOMAIN:meally.top} {
+	root * /srv
+	encode zstd gzip
+	try_files {path} /index.html
+	file_server
+}
+
+{$API_DOMAIN:api.meally.top} {
+	encode zstd gzip
+	reverse_proxy api:3001
+}
