@@ -8,7 +8,8 @@ export function createDatabase(connectionString: string): {
   db: Db;
   pool: pg.Pool;
 } {
-  const pool = new pg.Pool({ connectionString });
+  // Below the web's 5s health poll; also caps waiting for a free pooled client.
+  const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 3_000 });
   const db = drizzle(pool);
   return { db, pool };
 }
