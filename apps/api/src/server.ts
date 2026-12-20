@@ -11,6 +11,11 @@ const app = await buildApp({
   logger: true,
 });
 
+// Without a listener, an idle client's connection loss (e.g. DB restart) crashes the process.
+pool.on("error", (err) => {
+  app.log.warn({ err }, "Idle PostgreSQL client error");
+});
+
 app.addHook("onClose", async () => {
   await pool.end();
 });
