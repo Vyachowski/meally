@@ -19,5 +19,5 @@ RUN npm run build -w @meally/web && ! grep -rq DEV_UI_MARKER apps/web/dist
 
 FROM caddy:2-alpine
 
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=builder /app/apps/web/dist /srv

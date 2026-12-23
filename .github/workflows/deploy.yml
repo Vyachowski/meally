@@ -85,7 +85,7 @@ jobs:
           SSH_OPTS="-i ~/.ssh/id_deploy -o BatchMode=yes"
 
           ssh $SSH_OPTS "$VPS_USER@$VPS_HOST" "mkdir -p '$VPS_DEPLOY_DIR'"
-          scp $SSH_OPTS compose.prod.yaml "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_DIR/compose.prod.yaml"
+          scp $SSH_OPTS deploy/compose.prod.yaml "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_DIR/compose.prod.yaml"
 
           printf '%s' "$GHCR_TOKEN" | ssh $SSH_OPTS "$VPS_USER@$VPS_HOST" \
             "docker login ghcr.io -u '$GHCR_USER' --password-stdin"

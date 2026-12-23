@@ -19,7 +19,7 @@ services:
   api:
     image: ghcr.io/vyachowski/meally-api:${IMAGE_TAG:-latest}
     build:
-      context: .
+      context: ..
       dockerfile: apps/api/Dockerfile
     restart: unless-stopped
     depends_on:
@@ -45,7 +45,7 @@ services:
   caddy:
     image: ghcr.io/vyachowski/meally-web:${IMAGE_TAG:-latest}
     build:
-      context: .
+      context: ..
       dockerfile: apps/web/Dockerfile
       args:
         VITE_API_URL: https://${API_DOMAIN:-api.meally.top}
